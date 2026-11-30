@@ -12,6 +12,7 @@ RUN apk add --no-cache \
     build-base \
     pcre2-dev \
     zstd-dev \
+    zlib-dev \
     git \
     curl
 
@@ -38,7 +39,6 @@ RUN ./configure \
     --group=nginx \
     --without-http_charset_module \
     --without-http_auth_basic_module \
-    --without-http_gzip_module \
     --without-http_fastcgi_module \
     --without-http_uwsgi_module \
     --without-http_scgi_module \
@@ -60,6 +60,7 @@ FROM alpine:3.21 AS csr
 
 RUN apk add --no-cache \
     pcre2 \
+    zlib \
     zstd-libs && \
     addgroup -g 101 -S nginx && \
     adduser -S -D -H -u 101 -h /var/cache/nginx -s /sbin/nologin -G nginx -g nginx nginx && \
