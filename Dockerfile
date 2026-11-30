@@ -18,7 +18,7 @@ RUN apk add --no-cache \
 WORKDIR /tmp
 
 RUN curl -fSL "https://nginx.org/download/nginx-${NGINX_VERSION}.tar.gz" | tar -xz && \
-    git clone --depth 1 --branch "v${ZSTD_MODULE_VERSION}" https://github.com/tokers/zstd-nginx-module.git
+    git clone --depth 1 --branch "${ZSTD_MODULE_VERSION}" https://github.com/tokers/zstd-nginx-module.git
 
 WORKDIR /tmp/nginx-${NGINX_VERSION}
 
