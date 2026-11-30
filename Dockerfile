@@ -23,7 +23,7 @@ RUN curl -fSL "https://nginx.org/download/nginx-${NGINX_VERSION}.tar.gz" | tar -
 WORKDIR /tmp/nginx-${NGINX_VERSION}
 
 # remove HTML
-RUN sed -i '/ngx_http_send_special_response(ngx_http_request_t \*r,/!b;n;c\    r->headers_out.content_length_n = 0; return ngx_http_send_header(r);' src/http/ngx_http_special_response.c
+RUN sed -i 's/rc = ngx_http_send_header(r);/r->headers_out.content_length_n = 0; r->header_only = 1; rc = ngx_http_send_header(r);/g' src/http/ngx_http_special_response.c
 
 # remove legacy module
 RUN ./configure \
